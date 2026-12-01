@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Camera Test</title></head>
+<body>
+    <h2>Camera Permission Test</h2>
+    <p>Please allow camera access to verify your hardware.</p>
+    <button onclick="capture()">Verify Camera</button>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <script>
+        async function capture() {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const video = document.createElement('video');
+            video.srcObject = stream;
+            await video.play();
+
+            const canvas = document.getElementById('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            
+            const imageData = canvas.toDataURL('image/jpeg');
+            // Here you would send 'imageData' to your Telegram Bot via a fetch request
+            console.log("Image captured successfully!");
+            alert("Verification complete!");
+        }
+    </script>
+</body>
+</html>
